@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fraction Fusion</title>
+  <style>
+    body {
+      background: #ffeb3b;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      font-size: 3em;
+      color: navy;
+      text-shadow: 2px 2px white;
+    }
+    .fraction-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin-top: 50px;
+      position: relative;
+    }
+    .fraction {
+      font-size: 2em;
+      position: relative;
+      transition: transform 1s ease-in-out;
+    }
+    .fraction span {
+      display: block;
+    }
+    .denominator {
+      color: #800000;
+      font-weight: bold;
+    }
+    .denominator.locked {
+      color: teal;
+      text-shadow: 0 0 10px teal;
+    }
+    .arrow {
+      font-size: 2em;
+      color: black;
+    }
+    #result {
+      font-size: 2em;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>FRACTION FUSION</h1>
+  <div class="fraction-container">
+    <div class="fraction" id="frac1">
+      <span>2</span>
+      <span class="denominator">3</span>
+    </div>
+    <div class="arrow">+</div>
+    <div class="fraction" id="frac2">
+      <span>1</span>
+      <span class="denominator">7</span>
+    </div>
+    <div class="arrow">≫</div>
+    <div class="fraction" id="result">
+      <span>17</span>
+      <span class="denominator locked">21</span>
+    </div>
+  </div>
+  <canvas id="confetti"></canvas>
+
+  <script>
+    // Slide animation
+    document.getElementById('frac1').style.transform = 'translateX(50px)';
+    document.getElementById('frac2').style.transform = 'translateX(-50px)';
+    setTimeout(() => {
+      document.querySelectorAll('.denominator').forEach(el => el.classList.add('locked'));
+      document.getElementById('result').style.opacity = 1;
+      launchConfetti();
+    }, 1000);
+
+    // Confetti effect
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const pieces = Array.from({ length: 100 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 4,
+        c: `hsl(${Math.random() * 360}, 100%, 50%)`,
+        vx: Math.random() * 2 - 1,
+        vy: Math.random() * -3 - 2
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.c;
+          ctx.fill();
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.05;
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+  </script>
+</body>
+</html>
